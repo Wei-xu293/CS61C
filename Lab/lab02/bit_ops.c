@@ -13,14 +13,15 @@ void set_bit(unsigned *x,
              unsigned n,
              unsigned v) {
     if (v) {
-        *x = *x | (v << n);
+        *x |= (v << n);
     } else {
-        *x = *x & (~(1 << n));
+        *x &= ~(1 << n);
     }
 }
 // Flip the nth bit of the value of x.
 // Assume 0 <= n <= 31
 void flip_bit(unsigned *x,
               unsigned n) {
-    set_bit(x, n, get_bit(*x, n) ^ 1);
+    //set_bit(x, n, get_bit(*x, n) ^ 1);
+    *x ^= (1U << n);
 }
